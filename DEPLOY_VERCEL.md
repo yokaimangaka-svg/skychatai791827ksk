@@ -1,6 +1,6 @@
 # Deploying SkyChat AI on Vercel
 
-SkyChat AI is pre-configured for Vercel (`vercel.json` + serverless Express API in `api/index.ts` sharing routes with `server/createApiApp.ts`).
+SkyChat AI is pre-configured for Vercel (`vercel.json` + self-contained serverless Express API in `api/index.ts`).
 
 ## Steps
 1. Push this project to a GitHub repository (make sure `.env` is never committed — `.gitignore` already excludes it).

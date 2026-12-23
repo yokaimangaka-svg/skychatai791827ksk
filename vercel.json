@@ -10,10 +10,10 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api/index"
+      "destination": "/api/index?__path=$1"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/|assets/|sw\\.js$|manifest\\.webmanifest$|favicon\\.ico$|icon\\.svg$|pwa-.*\\.png$|apple-touch-icon\\.png$).*)",
       "destination": "/index.html"
     }
   ],

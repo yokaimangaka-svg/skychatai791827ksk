@@ -670,12 +670,30 @@ export default function App() {
         });
 
         if (!res.ok) {
-          let errMessage = 'Something went wrong. Press Send to retry.';
+          let errMessage = `Server error (HTTP ${res.status}). Press Send to retry.`;
           try {
-            const data = (await res.json()) as {error?: string};
-            if (data.error) errMessage = data.error;
+            const rawText = await res.text();
+            if (rawText) {
+              try {
+                const data = JSON.parse(rawText) as {error?: string};
+                if (data.error) {
+                  errMessage = data.error;
+                }
+              } catch {
+                const clean = rawText.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+                if (res.status === 404 || res.status === 405) {
+                  errMessage = `API route unavailable (HTTP ${res.status}). Redeploy the latest Vercel build and try again.`;
+                } else if (res.status === 504) {
+                  errMessage = 'The server timed out waiting for a reply. Try Fast mode or a shorter prompt.';
+                } else if (clean && clean.length <= 180) {
+                  errMessage = `Server error (HTTP ${res.status}): ${clean}`;
+                } else {
+                  errMessage = `Server error (HTTP ${res.status}). Check Vercel Function logs and make sure NVIDIA_API_KEY is set.`;
+                }
+              }
+            }
           } catch {
-            // Keep default message.
+            // Keep HTTP status fallback.
           }
           accContent = errMessage;
           isErr = true;
