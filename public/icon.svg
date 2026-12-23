@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="skyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#4f46e5" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#skyBg)" />
+  <path
+    d="M352 332H172c-41.97 0-76-33.58-76-75 0-37.39 27.67-68.4 63.84-74.06C174.1 141.78 213.45 112 260 112c58.54 0 106 47.46 106 106 0 2.52-.09 5.02-.26 7.5 30.22 7.2 52.26 34.04 52.26 66 0 22.37-18.36 40.5-41 40.5H352Z"
+    fill="#ffffff"
+  />
+</svg>

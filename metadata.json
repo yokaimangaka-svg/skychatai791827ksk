@@ -1,0 +1,6 @@
+{
+  "name": "SkyChat AI",
+  "description": "Responsive AI chat workspace featuring SkyBot Fast and Deep Think modes, customizable personas, quick prompts, and Markdown export.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
